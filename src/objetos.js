@@ -43,7 +43,7 @@ class Virus extends Phaser.Physics.Arcade.Sprite {
     cena.add.existing(this);
     cena.physics.add.existing(this);
     this.setCollideWorldBounds(true);
-    this.body.setSize(24, 24);
+    this.body.setSize(28, 28);
     this.proximaVolta = 0;
     this.play('virus-andar');
   }

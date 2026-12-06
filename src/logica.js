@@ -112,15 +112,16 @@ function analisarPhishing(m) {
   if (m.de.includes('@')) {                                     // só os emails têm endereço
     const dom = m.de.split('@')[1];
     const r = imitaMarca(dom);
-    verificar(!!r, 3, `Remetente "${dom}" imita "${r && r.marca}" (diferença de ${r && r.dist}).`, 'O domínio do remetente é o oficial.');
+    verificar(!!r, 3, `Remetente imita ${r && r.marca} (dif. ${r && r.dist}).`, 'Remetente oficial.');
   }
   const link = imitaMarca(dominioDe(m.url));
-  verificar(!!link, 3, `O link vai para "${dominioDe(m.url)}", que não é o site oficial.`, 'O link aponta para o site oficial.');
-  verificar(m.url.startsWith('http://'), 1, 'O link não usa HTTPS (ligação não segura).', 'O link usa HTTPS.');
-  verificar(RE_URGENCIA.test(m.corpo), 2, 'Cria urgência para te fazer agir sem pensar.', 'O tom é calmo, sem pressão.');
-  verificar(RE_DADOS.test(m.corpo), 3, 'Pede dados sensíveis (palavra-passe, PIN ou cartão).', 'Não pede dados sensíveis.');
+  verificar(!!link, 3, `Link para "${dominioDe(m.url)}": não é o oficial.`, 'Link para o site oficial.');
+  verificar(m.url.startsWith('http://'), 1, 'Link sem HTTPS (ligação insegura).', 'Link com HTTPS.');
+  verificar(RE_URGENCIA.test(m.corpo), 2, 'Cria urgência para agir sem pensar.', 'Tom calmo, sem pressão.');
+  verificar(RE_DADOS.test(m.corpo), 3, 'Pede dados sensíveis (palavra-passe, PIN).', 'Não pede dados sensíveis.');
   return { falso: risco >= 3, linhas };
 }
+
 
 // ======================= CONCEITO 2: CREDIBILIDADE DE NOTÍCIAS =======================
 
@@ -172,10 +173,10 @@ function analisarNoticia(n) {
   const sens = sensacionalismo(n.titulo);
   const pontos = Math.round(n.reputacao * 0.5 + n.confirmacoes * 10 + Math.max(0, 20 - sens * 5));
   const linhas = [
-    { ok: n.reputacao >= 60, texto: `Reputação da fonte "${n.fonte}": ${n.reputacao}/100.` },
-    { ok: n.confirmacoes >= 2, texto: n.confirmacoes >= 2 ? `Confirmada por ${n.confirmacoes} outras fontes fiáveis.` : `Só ${n.confirmacoes} outra(s) fonte(s) a confirmar.` },
-    { ok: sens <= 1, texto: sens <= 1 ? 'Linguagem calma e factual.' : 'Linguagem sensacionalista (maiúsculas, "!" ou isco).' },
-    { ok: pontos >= 55, texto: `Credibilidade total: ${pontos}/100 (mínimo 55).` },
+    { ok: n.reputacao >= 60, texto: `Reputação de "${n.fonte}": ${n.reputacao}/100.` },
+    { ok: n.confirmacoes >= 2, texto: n.confirmacoes >= 2 ? `Confirmada por ${n.confirmacoes} outras fontes.` : `Só ${n.confirmacoes} outra(s) fonte(s) a confirmar.` },
+    { ok: sens <= 1, texto: sens <= 1 ? 'Linguagem calma e factual.' : 'Linguagem sensacionalista (CAPS, "!").' },
+    { ok: pontos >= 55, texto: `Credibilidade: ${pontos}/100 (mínimo 55).` },
   ];
   return { falso: pontos < 55, linhas };
 }

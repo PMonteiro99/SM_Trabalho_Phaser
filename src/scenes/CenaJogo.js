@@ -84,7 +84,10 @@ class CenaJogo extends Phaser.Scene {
     const nVirus = this.rnd.between(2, 3);
     for (let i = 0; i < nVirus; i++) {
       const c = this.celulaLivre(7);
-      if (c) this.virus.add(new Virus(this, c.x, c.y).setDepth(8));
+      if (!c) continue;
+      const v = new Virus(this, c.x, c.y).setDepth(8);
+      this.virus.add(v);
+      v.setCollideWorldBounds(true);              // o grupo desliga isto ao adicionar, por isso liga-se depois
     }
 
     // Itens a recolher.
@@ -161,20 +164,20 @@ class CenaJogo extends Phaser.Scene {
   // ---------- painel da mensagem (lado direito) ----------
   // Estados: 'espera' (sem mensagem) -> 'decidir' (botões) -> 'resultado' (explicação + Continuar).
 
-  criarPainel() {
+    criarPainel() {
     this.add.rectangle(PAINEL.x, TOPO, PAINEL.w, PAINEL.h, COR.painel).setOrigin(0);
     this.add.rectangle(PAINEL.x, TOPO, 2, PAINEL.h, COR.linha).setOrigin(0);
     this.pTitulo = escrever(this, PAINEL.x + 16, TOPO + 12, '', { fontSize: '17px', fontStyle: 'bold', color: COR.azulT });
-    this.pTexto = escrever(this, PAINEL.x + 16, TOPO + 44, '', { fontSize: '13px', lineSpacing: 4, wordWrap: { width: PAINEL.w - 32 } });
+    this.pTexto = escrever(this, PAINEL.x + 16, TOPO + 40, '', { fontSize: '12px', lineSpacing: 2, wordWrap: { width: PAINEL.w - 32 } });
     this.pLinhas = [];                                        // textos da análise / do resultado
 
     const cx = PAINEL.x + PAINEL.w / 2;
-    const op = { w: PAINEL.w - 32, h: 34, tam: '15px' };
+    const op = { w: PAINEL.w - 32, h: 30, tam: '14px' };
     this.btn = {
-      denunciar: botao(this, cx, 416, '1  Denunciar', () => this.escolher('denunciar'), { ...op, cor: COR.vermelho }),
-      verificar: botao(this, cx, 456, '2  Verificar', () => this.escolher('verificar'), { ...op, cor: COR.laranja }),
-      confiar: botao(this, cx, 496, '3  Confiar', () => this.escolher('confiar'), { ...op, cor: COR.verde }),
-      continuar: botao(this, cx, 496, 'Continuar (Enter)', () => this.continuar(), op),
+      denunciar: botao(this, cx, 438, '1  Denunciar', () => this.escolher('denunciar'), { ...op, cor: COR.vermelho }),
+      verificar: botao(this, cx, 472, '2  Verificar', () => this.escolher('verificar'), { ...op, cor: COR.laranja }),
+      confiar: botao(this, cx, 506, '3  Confiar', () => this.escolher('confiar'), { ...op, cor: COR.verde }),
+      continuar: botao(this, cx, 506, 'Continuar (Enter)', () => this.continuar(), op),
     };
     // Atalhos de teclado.
     this.input.keyboard.on('keydown-ONE', () => this.escolher('denunciar'));
@@ -238,12 +241,12 @@ class CenaJogo extends Phaser.Scene {
   }
 
   // Escreve um cabeçalho e uma linha por verificação (verde = ok, vermelho = alerta) por baixo da mensagem.
-  mostrarLinhas(cabecalho, linhas, ok) {
+    mostrarLinhas(cabecalho, linhas, ok) {
     this.limparLinhas();
-    let y = this.pTexto.y + this.pTexto.height + 14;
+    let y = this.pTexto.y + this.pTexto.height + 10;
     const escreve = (str, cor, negrito) => {
-      const t = escrever(this, PAINEL.x + 16, y, str, { fontSize: '13px', color: cor, fontStyle: negrito ? 'bold' : 'normal', wordWrap: { width: PAINEL.w - 32 } });
-      y += t.height + 6;
+      const t = escrever(this, PAINEL.x + 16, y, str, { fontSize: '12px', color: cor, fontStyle: negrito ? 'bold' : 'normal', wordWrap: { width: PAINEL.w - 32 } });
+      y += t.height + 3;
       this.pLinhas.push(t);
     };
     escreve(cabecalho, ok ? COR.verdeT : COR.vermelhoT, true);

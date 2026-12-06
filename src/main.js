@@ -8,7 +8,7 @@ const config = {
   backgroundColor: '#0b132b',
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   physics: { default: 'arcade', arcade: { debug: false } },
-  scene: [CenaLoad, CenaMenu, CenaInstrucoes, CenaJogo, CenaFim],
+  scene: [CenaLoad, CenaMenu, CenaInstrucoes, CenaDefinicoes, CenaJogo, CenaFim],
 };
 
 const game = new Phaser.Game(config);

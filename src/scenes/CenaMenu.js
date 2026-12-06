@@ -26,9 +26,10 @@ class CenaMenu extends Phaser.Scene {
 
     // Botões (Enter também inicia o jogo).
     const jogar = () => this.scene.start('CenaJogo', { nivel: 1 });
-    botao(this, LARGURA / 2, 290, 'Jogar', jogar);
-    botao(this, LARGURA / 2, 355, 'Instruções', () => this.scene.start('CenaInstrucoes'));
-    botao(this, LARGURA / 2, 420, 'Sair', () => this.sair());
+    botao(this, LARGURA / 2, 262, 'Jogar', jogar);
+    botao(this, LARGURA / 2, 316, 'Instruções', () => this.scene.start('CenaInstrucoes'));
+    botao(this, LARGURA / 2, 370, 'Definições', () => this.scene.start('CenaDefinicoes'));
+    botao(this, LARGURA / 2, 424, 'Sair', () => this.sair());
     this.input.keyboard.on('keydown-ENTER', jogar);
 
     const melhor = pontuacoes()[0];

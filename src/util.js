@@ -7,16 +7,27 @@ function escrever(cena, x, y, str, estilo = {}) {
   });
 }
 
-// Toca um efeito sonoro.
+// Volumes (de 0 a 1), guardados no localStorage. Valores por defeito: música 40%, efeitos 80%.
+const volume = { musica: 0.4, efeitos: 0.8 };
+try { Object.assign(volume, JSON.parse(localStorage.getItem('cyberDetective.volume'))); } catch (e) { /* usa os valores por defeito */ }
+
+// Guarda os volumes no navegador e aplica logo o da música (se já estiver a tocar).
+function guardarVolume(cena) {
+  try { localStorage.setItem('cyberDetective.volume', JSON.stringify(volume)); } catch (e) { /* ignora */ }
+  const m = cena.game.registry.get('musica');
+  if (m) m.setVolume(volume.musica);
+}
+
+// Toca um efeito sonoro ao volume dos efeitos.
 function som(cena, nome) {
-  cena.sound.play(nome, { volume: 0.8 });
+  cena.sound.play(nome, { volume: volume.efeitos });
 }
 
 // Liga a música de fundo (só uma vez; continua a tocar ao mudar de cena).
 function musica(cena) {
   let m = cena.game.registry.get('musica');
   if (!m) {
-    m = cena.sound.add('music', { loop: true, volume: 0.3 });
+    m = cena.sound.add('music', { loop: true, volume: volume.musica });
     cena.game.registry.set('musica', m);
   }
   if (!m.isPlaying) m.play();
