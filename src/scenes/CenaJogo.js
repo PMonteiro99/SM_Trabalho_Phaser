@@ -136,6 +136,7 @@ class CenaJogo extends Phaser.Scene {
     escrever(this, 16, 18, TITULOS[this.nivel], { fontSize: '20px', fontStyle: 'bold', color: COR.azulT }).setDepth(31);
     this.txtProgresso = escrever(this, 290, 20, '', { color: COR.cinza }).setDepth(31);
     this.txtPontos = escrever(this, 470, 18, '', { fontSize: '20px', fontStyle: 'bold', color: COR.laranjaT }).setDepth(31);
+    botao(this, 700, 30, 'Menu', () => this.scene.start('CenaMenu'), { w: 70, h: 30, tam: '14px' }).setDepth(31);
     escrever(this, 770, 20, 'Vidas:').setDepth(31);
     this.icones = [];                                         // um escudo por vida
     for (let i = 0; i < VIDAS; i++) this.icones.push(this.add.image(840 + i * 22, 30, 'itens', 4).setScale(0.8).setDepth(31));
@@ -309,15 +310,18 @@ class CenaJogo extends Phaser.Scene {
     if (this.vidas === 0) this.time.delayedCall(this.aDecidir ? 2200 : 300, () => this.fimDeJogo());
   }
 
-  // Fim do nível (nesta fase volta ao menu depois do nível 2).
+  // Fim do nível: bónus por cada vida que sobra e depois nível 2 ou ecrã final.
   fimNivel() {
     som(this, 'levelup');
-    this.scene.start(this.nivel < 2 ? 'CenaJogo' : 'CenaMenu', { nivel: this.nivel + 1, pontos: this.pontos, vidas: this.vidas, semente: this.semente });
+    this.pontos += this.vidas * PONTOS.porVida;
+    if (this.nivel < 2) this.scene.start('CenaJogo', { nivel: 2, pontos: this.pontos, vidas: this.vidas, semente: this.semente });
+    else this.scene.start('CenaFim', { pontos: this.pontos, ganhou: true, nivel: this.nivel, semente: this.semente });
   }
 
+  // Sem vidas: ecrã de Game Over.
   fimDeJogo() {
     som(this, 'gameover');
-    this.scene.start('CenaMenu');
+    this.scene.start('CenaFim', { pontos: this.pontos, ganhou: false, nivel: this.nivel, semente: this.semente });
   }
 
   // ---------- ciclo de jogo ----------
