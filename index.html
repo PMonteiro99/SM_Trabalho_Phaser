@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Cyber Detective · Sistemas Multimédia 2026/27</title>
+  <link rel="icon" type="image/png" href="assets/imagens/logo.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #060b1a; overflow: hidden; }
+    #game { width: 100vw; height: 100vh; }
+    canvas { touch-action: none; display: block; }   /* evita scroll/zoom por cima do jogo no telemóvel */
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+
+  <script src="phaser.min.js"></script>
+  <script src="src/config.js"></script>
+  <script src="src/util.js"></script>
+  <script src="src/scenes/CenaLoad.js"></script>
+  <script src="src/scenes/CenaMenu.js"></script>
+  <script src="src/scenes/CenaInstrucoes.js"></script>
+  <script src="src/scenes/CenaJogo.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
